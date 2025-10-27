@@ -4,6 +4,8 @@ import { LoggerModule } from "nestjs-pino";
 import enviroments from "~/config/server/environments.config";
 import { AppConfigModule } from "./infrastructure/modules/config.module";
 import { DatabaseModule } from "./infrastructure/modules/database.module";
+import { UserModule } from "./user/modules/user.module";
+import { CacheModule } from "@nestjs/cache-manager";
 
 @Module({
     imports: [
@@ -25,8 +27,16 @@ import { DatabaseModule } from "./infrastructure/modules/database.module";
                         : undefined,
             },
         }),
+        CacheModule.register({
+            ttl: 30, // tiempo por defecto en segundos
+            max: 100, // número máximo de items en memoria
+            // store: redisStore, // para usar Redis
+            // host: 'localhost',
+            // port: 6379,
+        }),
         DatabaseModule,
         WebModule,
+        UserModule,
     ],
 })
 export class AppModule {}

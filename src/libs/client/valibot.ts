@@ -56,13 +56,13 @@ function validFileValibot(props: {
         }
 
         for (const file of files) {
-            // if (types?.length && !types.includes(file.type)) {
-            //     return getPipeIssues(
-            //         "custom",
-            //         typeTextExtensions(types),
-            //         files
-            //     );
-            // }
+            if (types?.length && !types.includes(file.type)) {
+                return getPipeIssues(
+                    "custom",
+                    typeTextExtensions(types),
+                    files
+                );
+            }
             const mb = 1000000;
             const size = file.size;
             if (maxSize && size > maxSize * mb) {

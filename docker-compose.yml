@@ -48,7 +48,7 @@ services:
             - ./public:/usr/src/app/public
             - ./src/assets/temp:/usr/src/app/src/assets/temp
             - /usr/src/app/node_modules
-            - /usr/src/app/public/cear_latinoamericano/files/file
+            - /usr/src/app/public/${VITE_EMPRESA}/files/file
         networks:
             - app-network
 

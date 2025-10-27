@@ -1,6 +1,7 @@
 import { Sequelize } from "sequelize-typescript";
 import { ConfigService } from "@nestjs/config";
 import { type Enviroments } from "~/config/server/environments.config";
+import { User } from "@/user/entities/user.entity";
 
 export const databaseProviders = [
     {
@@ -48,8 +49,8 @@ export const databaseProviders = [
                 },
             });
             // here entities
-            sequelize.addModels([]);
-            await sequelize.sync();
+            sequelize.addModels([User]);
+            await sequelize.sync({ alter: true });
             return sequelize;
         },
     },

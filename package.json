@@ -16,15 +16,15 @@
         "biome:lint": "npx @biomejs/biome lint --write ./src",
         "biome:check": "npx @biomejs/biome check --write ./src",
         "biome": "npm run biome:format && npm run biome:lint && npm run biome:check",
-        "test": "vitest",
-        "test:watch": "vitest --watch",
-        "test:cov": "vitest --coverage",
-        "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-        "test:e2e": "vitest --config ./vitest.e2e.config.ts"
+        "test": "vitest --config ./vite.config.ts",
+        "test:watch": "vitest --watch  --config ./vite.config.ts",
+        "test:cov": "vitest --coverage  --config ./vite.config.ts",
+        "test:e2e": "vitest --config ./vitest.config.ts"
     },
     "dependencies": {
         "@faker-js/faker": "^10.1.0",
         "@hookform/resolvers": "^5.2.2",
+        "@nestjs/cache-manager": "^3.0.1",
         "@nestjs/common": "^11.0.1",
         "@nestjs/config": "^4.0.2",
         "@nestjs/core": "^11.0.1",
@@ -39,8 +39,10 @@
         "@vigilio/tinymce": "^0.0.1",
         "@vigilio/valibot": "^0.3.2",
         "aos": "^2.3.4",
+        "cache-manager": "^7.2.4",
         "dayjs": "^1.11.18",
         "dotenv": "^17.2.3",
+        "formidable": "^3.5.4",
         "nestjs-pino": "^4.4.1",
         "nodemailer": "^7.0.10",
         "pg": "^8.16.3",
@@ -52,6 +54,7 @@
         "rxjs": "^7.8.1",
         "sequelize": "^6.37.7",
         "sequelize-typescript": "^2.1.6",
+        "sharp": "^0.34.4",
         "wouter-preact": "^3.7.1"
     },
     "devDependencies": {
@@ -69,6 +72,7 @@
         "@testing-library/preact": "^3.2.4",
         "@types/aos": "^3.0.7",
         "@types/express": "^5.0.0",
+        "@types/formidable": "^3.4.6",
         "@types/node": "^22.10.7",
         "@types/nodemailer": "^7.0.3",
         "@types/supertest": "^6.0.2",

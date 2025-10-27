@@ -581,27 +581,7 @@ export async function bulkCreateWithNestedRelations<
     return mainResults;
 }
 
-export function orWhereUser(search: string) {
-    return {
-        [Op.or]: [
-            {
-                full_name: {
-                    [Op.iLike]: `%${search || ""}%`,
-                },
-            },
-            {
-                user_name: {
-                    [Op.iLike]: `%${search || ""}%`,
-                },
-            },
-            {
-                identification: {
-                    [Op.iLike]: `%${search || ""}%`,
-                },
-            },
-        ],
-    };
-}
+
 
 export type FiltersPaginator<T extends object> = {
     limit?: string;

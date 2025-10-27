@@ -295,7 +295,7 @@ export function printFileWithDimension(
     return filterImages.map((file) =>
         file.file!.startsWith("https://")
             ? file.file
-            : `/cear_latinoamericano/${file.file}`
+            : `/tu-empresa/${file.file}`
     );
 }
 export function capitalize(str: string) {
