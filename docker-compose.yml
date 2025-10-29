@@ -40,6 +40,7 @@ services:
             MAIL_PASS: ${MAIL_PASS}
             JWT_KEY: ${JWT_KEY}
             VITE_HMAC_KEY: ${VITE_HMAC_KEY}
+            CHOKIDAR_USEPOLLING: true
         depends_on:
             - postgres_db
         restart: always

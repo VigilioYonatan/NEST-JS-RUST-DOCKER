@@ -36,7 +36,7 @@ import { CacheModule } from "@nestjs/cache-manager";
         }),
         DatabaseModule,
         WebModule,
-        UserModule,
+        // UserModule,
     ],
 })
 export class AppModule {}
